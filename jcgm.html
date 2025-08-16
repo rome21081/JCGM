@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>JCGM General Merchandise</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background: #f5f5f5;
+        color: #333;
+      }
+
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 20px;
+      }
+
+      .header-controls {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 30px;
+        background: white;
+        padding: 20px;
+        border-radius: 10px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      }
+
+      .header-controls h1 {
+        color: #2563eb;
+        font-size: 1.8rem;
+      }
+
+      .btn-group {
+        display: flex;
+        gap: 10px;
+      }
+
+      .btn {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 12px 20px;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        font-weight: 500;
+        text-decoration: none;
+        transition: all 0.3s;
+      }
+
+      .btn-primary {
+        background: #2563eb;
+        color: white;
+      }
+
+      .btn-primary:hover {
+        background: #1d4ed8;
+      }
+
+      .btn-success {
+        background: #16a34a;
+        color: white;
+      }
+
+      .btn-success:hover {
+        background: #15803d;
+      }
+
+      .btn-add {
+        background: #3b82f6;
+        color: white;
+        font-size: 0.9rem;
+        padding: 8px 16px;
+      }
+
+      .btn-add:hover {
+        background: #2563eb;
+      }
+
+      .btn-remove {
+        background: #ef4444;
+        color: white;
+        padding: 6px 10px;
+        font-size: 0.8rem;
+      }
+
+      .btn-remove:hover {
+        background: #dc2626;
+      }
+
+      .receipt {
+        background: white;
+        border: 2px solid #e5e7eb;
+        padding: 40px;
+        border-radius: 10px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      }
+
+      .receipt-header {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 40px;
+        margin-bottom: 40px;
+      }
+
+      .section-title {
+        font-size: 1.3rem;
+        font-weight: bold;
+        color: #1f2937;
+        margin-bottom: 20px;
+        border-bottom: 2px solid #e5e7eb;
+        padding-bottom: 8px;
+      }
+
+      .form-row {
+        display: flex;
+        align-items: center;
+        margin-bottom: 12px;
+      }
+
+      .form-label {
+        width: 140px;
+        font-size: 0.9rem;
+        color: #6b7280;
+        font-weight: 500;
+      }
+
+      .form-input {
+        flex: 1;
+        border: none;
+        border-bottom: 1px solid #d1d5db;
+        padding: 6px 0;
+        font-size: 0.9rem;
+        background: transparent;
+        transition: border-color 0.3s;
+      }
+
+      .form-input:focus {
+        outline: none;
+        border-bottom-color: #3b82f6;
+      }
+
+      .form-input.highlight {
+        color: #dc2626;
+        font-weight: 600;
+      }
+
+      .form-input.customer {
+        color: #2563eb;
+        font-weight: 600;
+      }
+
+      .items-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-bottom: 20px;
+        border: 1px solid #d1d5db;
+      }
+
+      .items-table th {
+        background: #f3f4f6;
+        padding: 12px 8px;
+        text-align: left;
+        font-size: 0.85rem;
+        font-weight: 600;
+        border: 1px solid #d1d5db;
+        text-transform: uppercase;
+      }
+
+      .items-table td {
+        padding: 8px;
+        border: 1px solid #d1d5db;
+        vertical-align: middle;
+      }
+
+      .items-table input,
+      .items-table select {
+        width: 100%;
+        border: none;
+        background: transparent;
+        font-size: 0.8rem;
+        padding: 4px;
+      }
+
+      .items-table input:focus,
+      .items-table select:focus {
+        outline: 1px solid #3b82f6;
+        background: #f0f9ff;
+      }
+
+      .bottom-section {
+        display: grid;
+        grid-template-columns: 1fr 400px;
+        gap: 40px;
+        margin-top: 30px;
+      }
+
+      .payment-details {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+      }
+
+      .form-group label {
+        display: block;
+        font-weight: 600;
+        color: #374151;
+        margin-bottom: 8px;
+        font-size: 0.9rem;
+      }
+
+      .form-group input,
+      .form-group textarea,
+      .form-group select {
+        width: 100%;
+        padding: 10px;
+        border: 1px solid #d1d5db;
+        border-radius: 6px;
+        font-size: 0.9rem;
+        background: #fafafa;
+        transition: all 0.3s;
+      }
+
+      .form-group input:focus,
+      .form-group textarea:focus,
+      .form-group select:focus {
+        outline: none;
+        border-color: #3b82f6;
+        background: white;
+        box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+      }
+
+      .totals-section {
+        background: #f9fafb;
+        padding: 20px;
+        border-radius: 8px;
+        border: 1px solid #e5e7eb;
+      }
+
+      .total-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 10px;
+        font-size: 0.9rem;
+      }
+
+      .total-row.highlight {
+        font-size: 1.1rem;
+        font-weight: bold;
+        color: #2563eb;
+        padding: 10px 0;
+        border-top: 2px solid #e5e7eb;
+        margin-top: 15px;
+      }
+
+      .total-row.payment {
+        color: #16a34a;
+      }
+
+      .total-row.balance {
+        color: #dc2626;
+        font-size: 1.1rem;
+        font-weight: bold;
+      }
+
+      .total-input {
+        width: 80px;
+        text-align: right;
+        border: none;
+        border-bottom: 1px solid #d1d5db;
+        background: transparent;
+        font-size: 0.9rem;
+        padding: 2px 4px;
+      }
+
+      .total-input:focus {
+        outline: none;
+        border-bottom-color: #3b82f6;
+      }
+
+      .vat-input {
+        width: 50px;
+        text-align: center;
+        border: none;
+        border-bottom: 1px solid #d1d5db;
+        background: transparent;
+      }
+
+      @media print {
+        body {
+          background: white;
+        }
+
+        .header-controls {
+          display: none;
+        }
+
+        .container {
+          padding: 0;
+          max-width: none;
+        }
+
+        .receipt {
+          border: none;
+          box-shadow: none;
+          padding: 20px;
+        }
+
+        .form-input,
+        .total-input,
+        .vat-input {
+          border: none;
+          background: transparent;
+        }
+
+        .btn-remove,
+        .btn-add {
+          display: none;
+        }
+
+        .items-table th:last-child,
+        .items-table td:last-child {
+          display: none;
+        }
+      }
+
+      @media (max-width: 768px) {
+        .receipt-header {
+          grid-template-columns: 1fr;
+          gap: 20px;
+        }
+
+        .bottom-section {
+          grid-template-columns: 1fr;
+        }
+
+        .header-controls {
+          flex-direction: column;
+          gap: 15px;
+          text-align: center;
+        }
+
+        .items-table {
+          font-size: 0.8rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <!-- Header Controls -->
+      <div class="header-controls">
+        <h1>📧 JCGM General Merchandise</h1>
+        <p style="color: #6b7280; font-size: 0.9rem">
+          Receipt Management System
+        </p>
+        <div class="btn-group">
+          <button class="btn btn-primary" onclick="printReceipt()">
+            🖨️ Print
+          </button>
+          <button class="btn btn-success" onclick="downloadReceipt()">
+            📥 Download
+          </button>
+        </div>
+      </div>
+
+      <!-- Receipt Content -->
+      <div class="receipt" id="receipt">
+        <!-- Header Section -->
+        <div class="receipt-header">
+          <div>
+            <h2 class="section-title">JOB ORDER</h2>
+            <div class="form-row">
+              <span class="form-label">Order #</span>
+              <input
+                type="text"
+                class="form-input highlight"
+                id="orderNumber"
+                value="JO00001408"
+              />
+            </div>
+            <div class="form-row">
+              <span class="form-label">Order Date</span>
+              <input type="date" class="form-input" id="orderDate" />
+            </div>
+            <div class="form-row">
+              <span class="form-label">Deadline</span>
+              <input type="date" class="form-input" id="deadline" />
+            </div>
+            <div class="form-row">
+              <span class="form-label">Purchase Order #</span>
+              <input type="text" class="form-input" id="purchaseOrderNumber" />
+            </div>
+            <div class="form-row">
+              <span class="form-label">Job Order #</span>
+              <input type="text" class="form-input" id="jobOrderNumber" />
+            </div>
+            <div class="form-row">
+              <span class="form-label">Charge Invoice #</span>
+              <input type="text" class="form-input" id="chargeInvoiceNumber" />
+            </div>
+            <div class="form-row">
+              <span class="form-label">Delivery Receipt #</span>
+              <input
+                type="text"
+                class="form-input"
+                id="deliveryReceiptNumber"
+              />
+            </div>
+            <div class="form-row">
+              <span class="form-label">Service Invoice #</span>
+              <input type="text" class="form-input" id="serviceInvoiceNumber" />
+            </div>
+            <div class="form-row">
+              <span class="form-label">Job Status</span>
+              <select class="form-input" id="jobStatus">
+                <option>On Process</option>
+                <option>Completed</option>
+                <option>Pending</option>
+                <option>Cancelled</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <h3 class="section-title">Customer Information</h3>
+            <div class="form-row">
+              <span class="form-label">Name</span>
+              <input
+                type="text"
+                class="form-input customer"
+                id="customerName"
+                placeholder="CUSTOMERS FULLNAME"
+              />
+            </div>
+            <div class="form-row">
+              <span class="form-label">Address</span>
+              <input
+                type="text"
+                class="form-input"
+                id="customerAddress"
+                placeholder="CUSTOMERS FULL ADDRESS"
+              />
+            </div>
+            <div class="form-row">
+              <span class="form-label">Contact Person</span>
+              <input
+                type="text"
+                class="form-input"
+                id="contactPerson"
+                placeholder=""
+              />
+            </div>
+            <div class="form-row">
+              <span class="form-label">Contact No.</span>
+              <input type="text" class="form-input" id="contactNumber" />
+            </div>
+            <div class="form-row">
+              <span class="form-label">MOP</span>
+              <select class="form-input" id="paymentMode">
+                <option>Cash</option>
+                <option>Bank Transfer</option>
+                <option>Check</option>
+                <option>Credit Card</option>
+              </select>
+            </div>
+            <div class="form-row">
+              <span class="form-label">VAT Registered</span>
+              <select class="form-input" id="vatRegistered">
+                <option>Yes</option>
+                <option>No</option>
+              </select>
+            </div>
+            <div class="form-row">
+              <span class="form-label">Payment Terms</span>
+              <input
+                type="text"
+                class="form-input"
+                id="paymentTerms"
+                value="Due upon receipt"
+              />
+            </div>
+            <div class="form-row">
+              <span class="form-label">Notes</span>
+              <input type="text" class="form-input" id="notes" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Items Table -->
+        <div>
+          <table class="items-table">
+            <thead>
+              <tr>
+                <th>REF #</th>
+                <th>DESCRIPTION</th>
+                <th>UNIT</th>
+                <th>PRICE</th>
+                <th>QTY</th>
+                <th>AMOUNT</th>
+                <th style="width: 80px">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="itemsTableBody">
+              <tr>
+                <td>
+                  <input
+                    type="text"
+                    value="S-2013"
+                    onchange="updateCalculations()"
+                  />
+                </td>
+                <td>
+                  <input
+                    type="text"
+                    value="PS PRINT ONLY UPPER PRINT ONLY"
+                    onchange="updateCalculations()"
+                  />
+                </td>
+                <td>
+                  <select onchange="updateCalculations()">
+                    <option>PC</option>
+                    <option>PCS</option>
+                    <option>SET</option>
+                    <option>LOT</option>
+                  </select>
+                </td>
+                <td>
+                  <input
+                    type="number"
+                    step="0.01"
+                    value="70.00"
+                    onchange="updateRowAmount(this)"
+                  />
+                </td>
+                <td>
+                  <input
+                    type="number"
+                    value="11"
+                    onchange="updateRowAmount(this)"
+                  />
+                </td>
+                <td class="amount">₱770.00</td>
+                <td>
+                  <button class="btn btn-remove" onclick="removeItem(this)">
+                    🗑️
+                  </button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+
+          <button class="btn btn-add" onclick="addItem()">➕ Add Item</button>
+        </div>
+
+        <!-- Bottom Section -->
+        <div class="bottom-section">
+          <div class="payment-details">
+            <div class="form-group">
+              <label>Payment Details</label>
+              <textarea id="paymentDetails" rows="2">CASH</textarea>
+            </div>
+
+            <div class="form-group">
+              <label>Sales Agent</label>
+              <input type="text" id="salesAgent" value="N/A" />
+            </div>
+
+            <div class="form-group">
+              <label>Job Order Notes (Internal use)</label>
+              <textarea id="jobOrderNotes" rows="3"></textarea>
+            </div>
+
+            <div class="form-group">
+              <label>Terms & Conditions</label>
+              <textarea id="termsAndConditions" rows="2">
+Default terms and conditions</textarea
+              >
+            </div>
+          </div>
+
+          <div class="totals-section">
+            <div class="total-row">
+              <span><strong>SUBTOTAL</strong></span>
+              <span id="subtotal">₱770.00</span>
+            </div>
+
+            <div class="total-row">
+              <span
+                >VAT (<input
+                  type="number"
+                  class="vat-input"
+                  id="vatRate"
+                  value="0.00"
+                  onchange="updateCalculations()"
+                  step="0.01"
+                />%)</span
+              >
+              <span id="vatAmount">₱0.00</span>
+            </div>
+
+            <div class="total-row">
+              <span><strong>Net of VAT</strong></span>
+              <span id="netOfVat">₱770.00</span>
+            </div>
+
+            <div class="total-row">
+              <span>Discount</span>
+              <input
+                type="number"
+                class="total-input"
+                id="discount"
+                value="0.00"
+                onchange="updateCalculations()"
+                step="0.01"
+                placeholder="₱0.00"
+              />
+            </div>
+
+            <div class="total-row">
+              <span>Less Withholding</span>
+              <input
+                type="number"
+                class="total-input"
+                id="lessWitholding"
+                value="0.00"
+                onchange="updateCalculations()"
+                step="0.01"
+                placeholder="₱0.00"
+              />
+            </div>
+
+            <div class="total-row">
+              <span>Adjustment</span>
+              <input
+                type="number"
+                class="total-input"
+                id="adjustment"
+                value="0.00"
+                onchange="updateCalculations()"
+                step="0.01"
+                placeholder="₱0.00"
+              />
+            </div>
+
+            <div class="total-row highlight">
+              <span>AMOUNT DUE</span>
+              <span id="amountDue">₱770.00</span>
+            </div>
+
+            <div class="total-row payment">
+              <span>Payment Made</span>
+              <input
+                type="number"
+                class="total-input"
+                id="paymentMade"
+                value="0.00"
+                onchange="updateCalculations()"
+                step="0.01"
+                placeholder="₱0.00"
+              />
+            </div>
+
+            <div class="total-row balance">
+              <span>Balance Due</span>
+              <span id="balanceDue">₱770.00</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script>
+      // Set today's date as default
+      document.addEventListener("DOMContentLoaded", function () {
+        const today = new Date().toISOString().split("T")[0];
+        document.getElementById("orderDate").value = today;
+        document.getElementById("deadline").value = today;
+      });
+
+      function updateRowAmount(input) {
+        const row = input.closest("tr");
+        const price =
+          parseFloat(row.querySelector('input[type="number"][step]').value) ||
+          0;
+        const qty =
+          parseInt(
+            row.querySelector('input[type="number"]:not([step])').value
+          ) || 0;
+        const amount = price * qty;
+        row.querySelector(".amount").textContent = `₱${amount.toFixed(2)}`;
+        updateCalculations();
+      }
+
+      function updateCalculations() {
+        const rows = document.querySelectorAll("#itemsTableBody tr");
+        let subtotal = 0;
+
+        // Calculate subtotal
+        rows.forEach((row) => {
+          const amountText = row.querySelector(".amount").textContent;
+          const amount =
+            parseFloat(amountText.replace("₱", "").replace(",", "")) || 0;
+          subtotal += amount;
+        });
+
+        // Get other values
+        const vatRate =
+          parseFloat(document.getElementById("vatRate").value) || 0;
+        const discount =
+          parseFloat(document.getElementById("discount").value) || 0;
+        const lessWitholding =
+          parseFloat(document.getElementById("lessWitholding").value) || 0;
+        const adjustment =
+          parseFloat(document.getElementById("adjustment").value) || 0;
+        const paymentMade =
+          parseFloat(document.getElementById("paymentMade").value) || 0;
+
+        // Calculate derived values
+        const vatAmount = (subtotal * vatRate) / 100;
+        const netOfVat = subtotal + vatAmount;
+        const amountDue = netOfVat - discount - lessWitholding + adjustment;
+        const balanceDue = amountDue - paymentMade;
+
+        // Update display
+        document.getElementById("subtotal").textContent = `₱${subtotal.toFixed(
+          2
+        )}`;
+        document.getElementById(
+          "vatAmount"
+        ).textContent = `₱${vatAmount.toFixed(2)}`;
+        document.getElementById("netOfVat").textContent = `₱${netOfVat.toFixed(
+          2
+        )}`;
+        document.getElementById(
+          "amountDue"
+        ).textContent = `₱${amountDue.toFixed(2)}`;
+        document.getElementById(
+          "balanceDue"
+        ).textContent = `₱${balanceDue.toFixed(2)}`;
+      }
+
+      function addItem() {
+        const tbody = document.getElementById("itemsTableBody");
+        const newRow = document.createElement("tr");
+        newRow.innerHTML = `
+                  <td><input type="text" onchange="updateCalculations()"></td>
+                  <td><input type="text" onchange="updateCalculations()"></td>
+                  <td>
+                      <select onchange="updateCalculations()">
+                          <option>PC</option>
+                          <option>PCS</option>
+                          <option>SET</option>
+                          <option>LOT</option>
+                      </select>
+                  </td>
+                  <td><input type="number" step="0.01" value="0.00" onchange="updateRowAmount(this)"></td>
+                  <td><input type="number" value="1" onchange="updateRowAmount(this)"></td>
+                  <td class="amount">₱0.00</td>
+                  <td><button class="btn btn-remove" onclick="removeItem(this)">🗑️</button></td>
+              `;
+        tbody.appendChild(newRow);
+        updateCalculations();
+      }
+
+      function removeItem(button) {
+        const row = button.closest("tr");
+        row.remove();
+        updateCalculations();
+      }
+
+      function printReceipt() {
+        window.print();
+      }
+
+      async function downloadReceipt() {
+        const { jsPDF } = window.jspdf;
+        const orderNumber =
+          document.getElementById("orderNumber").innerText || "receipt";
+        const receipt = document.getElementById("receipt");
+
+        // Convert receipt div to canvas
+        const canvas = await html2canvas(receipt, {
+          scale: 3,
+          letterRendering: true,
+        });
+        const imgData = canvas.toDataURL("image/png");
+
+        // Create PDF
+        const pdf = new jsPDF("p", "mm", "a4");
+        const pageWidth = pdf.internal.pageSize.getWidth();
+        const pageHeight = pdf.internal.pageSize.getHeight();
+
+        // Resize image to fit page
+        const imgProps = pdf.getImageProperties(imgData);
+        const pdfWidth = pageWidth - 20; // margin
+        const pdfHeight = (imgProps.height * pdfWidth) / imgProps.width;
+
+        pdf.addImage(imgData, "PNG", 15, 15, pdfWidth, pdfHeight);
+
+        // Save PDF
+        pdf.save(`Receipt-${orderNumber}.pdf`);
+      }
+    </script>
+  </body>
+</html>
